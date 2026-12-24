@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حكاية آمنة — أحلى بنت بتخصص MIS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#1A0D12',
+            burgundy: '#3B1622',
+            wine: '#521E2F',
+            gold: '#D4AF6A',
+            goldLight: '#EAD19A',
+            goldDark: '#9A783D',
+            parchment: '#FAF3E4',
+            ink: '#2A181D',
+            inkSoft: '#5B4046',
+          },
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+            callig: ['Aref Ruqaa', 'serif'],
+          },
+          boxShadow: {
+            book: '0 32px 80px -20px rgba(0, 0, 0, 0.72), 0 10px 28px rgba(0, 0, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #1A0D12;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(122, 48, 70, 0.34) 0%, transparent 58%),
+        radial-gradient(circle at 18% 82%, rgba(212, 175, 106, 0.10) 0%, transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(212, 175, 106, 0.08) 0%, transparent 42%);
+      color: #FAF3E4;
+      font-family: 'Tajawal', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .gold-foil {
+      background: linear-gradient(135deg, #F3DEAF 0%, #D4AF6A 45%, #B88F49 70%, #EFE0B8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @keyframes candleGlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.06); }
+    }
+
+    .candle-halo {
+      position: fixed;
+      top: 12%;
+      left: 50%;
+      width: 720px;
+      height: 520px;
+      margin-left: -360px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 106, 0.16) 0%, rgba(142, 47, 68, 0.12) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+      animation: candleGlow 6.5s ease-in-out infinite;
+    }
+
+    .book-cover-luxury {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(155, 62, 88, 0.48) 0%, transparent 52%),
+        linear-gradient(155deg, #4A1929 0%, #2C0C17 52%, #19060C 100%);
+      border: 1.5px solid rgba(234, 209, 154, 0.68);
+      box-shadow:
+        -6px 0 0 -1px #DFC389,
+        -10px 0 0 -2px #F2E5C9,
+        -13px 0 0 -1px #C49B52,
+        -17px 0 0 -2px #E8D5AF,
+        -20px 0 0 -1px #B38A42,
+        -24px 0 0 -2px #D4BC8B,
+        0 42px 95px -20px rgba(0, 0, 0, 0.9),
+        inset 20px 0 36px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 12px rgba(212, 175, 106, 0.12);
+      position: relative;
+    }
+
+    .cover-ornament-border {
+      border: 1px solid rgba(212, 175, 106, 0.42);
+      position: relative;
+    }
+
+    .cover-ornament-border::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(212, 175, 106, 0.32);
+      pointer-events: none;
+    }
+
+    .open-book-luxury {
+      background: linear-gradient(160deg, #4D1B2B 0%, #250A13 100%);
+      border: 1.5px solid rgba(234, 209, 154, 0.62);
+      box-shadow:
+        0 8px 0 -3px #EADBC0,
+        0 10px 0 -3px rgba(180, 141, 74, 0.55),
+        0 14px 0 -5px #DFCCA8,
+        0 42px 100px -22px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 240, 200, 0.35);
+      perspective: 2200px;
+    }
+
+    .parchment-page {
+      background: linear-gradient(180deg, #FCF6E8 0%, #F6EBD6 100%);
+      color: #2A181D;
+      position: relative;
+    }
+
+    @media (min-width: 768px) {
+      .page-right {
+        box-shadow: inset 24px 0 36px -22px rgba(42, 24, 29, 0.38), inset 0 0 36px rgba(154, 120, 61, 0.08);
+        border-left: 1px solid rgba(154, 120, 61, 0.25);
+      }
+      .page-left {
+        box-shadow: inset -24px 0 36px -22px rgba(42, 24, 29, 0.38), inset 0 0 36px rgba(154, 120, 61, 0.08);
+      }
+      .spine-crease {
+        display: block;
+        position: absolute;
+        top: 12px;
+        bottom: 12px;
+        left: 50%;
+        width: 2px;
+        margin-left: -1px;
+        background: linear-gradient(180deg, #9A783D 0%, rgba(42,24,29,0.5) 20%, rgba(42,24,29,0.5) 80%, #9A783D 100%);
+        box-shadow: 0 0 18px 6px rgba(34, 15, 21, 0.32);
+        pointer-events: none;
+        z-index: 15;
+      }
+    }
+
+    .spine-crease { display: none; }
+
+    .silk-ribbon {
+      position: absolute;
+      top: -6px;
+      left: 28px;
+      width: 22px;
+      height: 62px;
+      background: linear-gradient(180deg, #8E2F44 0%, #6A1E30 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      z-index: 20;
+    }
+
+    .corner-svg {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: #D4AF6A;
+      pointer-events: none;
+      opacity: 0.78;
+    }
+    .corner-tl { top: 10px; left: 10px; transform: scaleX(-1); }
+    .corner-tr { top: 10px; right: 10px; }
+    .corner-bl { bottom: 10px; left: 10px; transform: scale(-1, -1); }
+    .corner-br { bottom: 10px; right: 10px; transform: scaleY(-1); }
+
+    .page-corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      color: #B48D4A;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .ornate-drop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.3rem;
+      height: 2.3rem;
+      margin-left: 0.45rem;
+      float: right;
+      border: 1px solid rgba(154, 120, 61, 0.45);
+      background: linear-gradient(145deg, #4B1D2C, #2F101A);
+      color: #EAD19A;
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.5rem;
+      line-height: 1;
+      border-radius: 6px;
+      margin-top: 0.35rem;
+    }
+
+    .art-plate {
+      background: radial-gradient(circle at 50% 35%, #5A2033 0%, #2C0E18 75%, #1D0910 100%);
+      border: 2px solid rgba(196, 158, 88, 0.65);
+      box-shadow: 0 12px 28px -10px rgba(42, 24, 29, 0.42), inset 0 0 0 6px rgba(212, 175, 106, 0.14);
+    }
+
+    @keyframes turnNext {
+      0% { opacity: 0.5; transform: rotateY(10deg) scale(0.985); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    @keyframes turnPrev {
+      0% { opacity: 0.5; transform: rotateY(-10deg) scale(0.985); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+    .spread-turn-next { animation: turnNext 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .spread-turn-prev { animation: turnPrev 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #DFBE7B 0%, #C59B52 100%);
+      color: #240D15;
+      box-shadow: 0 8px 22px -6px rgba(212, 175, 106, 0.55);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-gold:active { transform: translateY(0); }
+
+    .gold-wax-seal {
+      background: radial-gradient(circle at 35% 30%, #F1D9A2 0%, #C9A052 55%, #8D6B2E 100%);
+      box-shadow: 0 10px 22px -6px rgba(42, 24, 29, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.45);
+    }
+
+    #goldDustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-layer {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-ink">
+
+  <canvas id="goldDustCanvas" aria-hidden="true"></canvas>
+  <div class="candle-halo" aria-hidden="true"></div>
+
+  <div class="app-layer min-h-screen flex flex-col justify-between">
+
+    <!-- Top Bar -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between gap-3">
+      <button id="topCoverBtn" type="button" class="flex items-center gap-2.5 group cursor-pointer">
+        <span class="w-9 h-9 rounded-full border border-gold/50 bg-burgundy/80 flex items-center justify-center font-callig text-goldLight text-lg group-hover:scale-105 transition">آ</span>
+        <div class="text-right hidden sm:block">
+          <span class="font-callig text-xl gold-foil leading-none block">حكاية آمنة</span>
+          <span class="text-[11px] text-goldLight/65">طبعة MIS الفاخرة</span>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="tocQuickBtn" type="button"
+          class="hidden px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-gold/35 bg-burgundy/70 hover:bg-wine/80 text-goldLight transition cursor-pointer">
+          الفهرس
+        </button>
+
+        <button id="sfxBtn" type="button" aria-label="تفعيل أو كتم صوت تقليب الصفحات"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-gold/35 bg-burgundy/70 hover:bg-wine/80 text-goldLight transition cursor-pointer">
+          <span id="sfxIcon" aria-hidden="true">🔊</span>
+          <span id="sfxLabel" class="hidden sm:inline">صوت الورق</span>
+        </button>
+
+        <button id="musicBtn" type="button"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border border-gold/35 bg-burgundy/70 hover:bg-wine/80 text-goldLight transition cursor-pointer">
+          <span id="musicIcon" aria-hidden="true">♪</span>
+          <span id="musicLabel">لحن الرواية</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Stage -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col items-center justify-center">
+
+      <!-- Closed Hardcover Cover -->
+      <section id="coverView" class="w-full flex flex-col items-center justify-center py-4">
+        <div class="book-cover-luxury w-full max-w-[455px] rounded-l-md rounded-r-2xl p-6 sm:p-9 text-center">
+          <div class="corner-svg corner-tr">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2h18M34 2H16M34 2v32M27 9v18M27 9H9M22 14c-4 0-6 2-6 6" /><circle cx="30" cy="6" r="1.5" fill="currentColor" /></svg>
+          </div>
+          <div class="corner-svg corner-tl">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2h18M34 2H16M34 2v32M27 9v18M27 9H9M22 14c-4 0-6 2-6 6" /><circle cx="30" cy="6" r="1.5" fill="currentColor" /></svg>
+          </div>
+          <div class="corner-svg corner-br">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2h18M34 2H16M34 2v32M27 9v18M27 9H9M22 14c-4 0-6 2-6 6" /><circle cx="30" cy="6" r="1.5" fill="currentColor" /></svg>
+          </div>
+          <div class="corner-svg corner-bl">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 2h18M34 2H16M34 2v32M27 9v18M27 9H9M22 14c-4 0-6 2-6 6" /><circle cx="30" cy="6" r="1.5" fill="currentColor" /></svg>
+          </div>
+
+          <div class="cover-ornament-border rounded-lg p-7 sm:p-10 flex flex-col items-center justify-between min-h-[500px] sm:min-h-[550px]">
+            <div class="space-y-2">
+              <div class="text-gold/85 text-xs tracking-[0.28em] font-semibold">✦ طبعة خاصة ✦</div>
+              <div class="w-24 h-px bg-gradient-to-l from-transparent via-gold/70 to-transparent mx-auto"></div>
+            </div>
+
+            <div class="my-6 space-y-4">
+              <div class="w-16 h-16 mx-auto rounded-full border border-gold/50 flex items-center justify-center bg-black/20">
+                <span class="gold-foil font-callig text-4xl leading-none pt-1">آ</span>
+              </div>
+
+              <h1 class="font-callig text-6xl sm:text-7xl gold-foil leading-[1.12] py-1">
+                حكاية آمنة
+              </h1>
+
+              <p class="font-serif text-lg sm:text-xl text-parchment/90 leading-relaxed max-w-xs mx-auto">
+                أحلى بنت بتخصص <span class="text-goldLight font-bold">MIS</span> — حين يلتقي الذكاء باللطف في رواية واحدة
+              </p>
+
+              <div class="flex items-center justify-center gap-3 pt-2">
+                <span class="w-10 h-px bg-gold/45"></span>
+                <span class="text-gold text-xs">❖</span>
+                <span class="w-10 h-px bg-gold/45"></span>
+              </div>
+            </div>
+
+            <div class="w-full space-y-5">
+              <button id="openBookBtn" type="button"
+                class="btn-gold w-full py-3.5 rounded-full font-bold text-base sm:text-lg tracking-wide cursor-pointer">
+                افتحي الرواية
+              </button>
+
+              <div class="text-xs sm:text-sm text-goldLight/85 font-serif tracking-wide">
+                إعداد قيس الجازي
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open 2-Page Book Spread -->
+      <section id="openBookView" class="hidden w-full max-w-5xl flex-col items-center">
+        <div class="open-book-luxury relative w-full rounded-2xl sm:rounded-3xl p-3 sm:p-5">
+          <div class="silk-ribbon hidden sm:block" aria-hidden="true"></div>
+          <div class="spine-crease" aria-hidden="true"></div>
+
+          <div id="spreadContainer" class="grid grid-cols-1 md:grid-cols-2 rounded-xl overflow-hidden shadow-inner min-h-[500px] sm:min-h-[540px]">
+            <div id="rightPage" class="parchment-page page-right p-6 sm:p-9 lg:p-11 flex flex-col justify-between"></div>
+            <div id="leftPage" class="parchment-page page-left p-6 sm:p-9 lg:p-11 flex flex-col justify-between border-t md:border-t-0 border-gold/25"></div>
+          </div>
+        </div>
+
+        <div class="w-full max-w-5xl mt-6 flex flex-wrap items-center justify-between gap-4 px-1">
+          <button id="prevSpreadBtn" type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/45 bg-burgundy/80 hover:bg-wine text-goldLight text-sm font-medium transition disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            <span>→</span>
+            <span>الصفحة السابقة</span>
+          </button>
+
+          <div class="flex flex-col items-center gap-2">
+            <div id="spreadDots" class="flex items-center gap-2"></div>
+            <span id="spreadLabel" class="text-xs text-goldLight/75 font-serif"></span>
+          </div>
+
+          <button id="nextSpreadBtn" type="button"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-gold text-sm font-bold disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer">
+            <span>الصفحة التالية</span>
+            <span>←</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-4 text-center">
+      <p class="text-xs text-goldLight/65 font-serif">حكاية آمنة — إعداد قيس الجازي ✦</p>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div id="toastText" class="px-5 py-2.5 rounded-full bg-burgundy border border-gold/45 text-goldLight text-xs sm:text-sm shadow-book whitespace-nowrap"></div>
+  </div>
+
+  <script>
+    const spreads = [
+      {
+        label: 'الإهداء والفهرس',
+        rightHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">الإهداء</span>
+            <span class="text-xs text-goldDark">✦</span>
+          </div>
+          <div class="my-auto py-8 text-center space-y-5">
+            <div class="text-goldDark text-sm tracking-[0.25em] font-semibold">بِسْمِ الجمال والذكاء</div>
+            <h2 class="font-callig text-4xl sm:text-5xl text-burgundy leading-tight">إلى آمنة</h2>
+            <div class="w-16 h-px bg-goldDark/40 mx-auto"></div>
+            <p class="font-serif text-xl sm:text-[1.35rem] leading-[2] text-ink/90 max-w-sm mx-auto">
+              إلى أحلى بنت بتخصص <strong class="text-burgundy">MIS</strong>؛
+              <br />
+              التي أثبتت أن نظم المعلومات ليست فقط بيانات وقواعد، بل أناقةٌ ولطفٌ يضيئان كل قاعةٍ تمرّ بها.
+            </p>
+            <div class="pt-3 text-xs font-serif italic text-inkSoft">
+              «أجمل ما في الحكاية… أنكِ بطلتها.»
+            </div>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ١ —</div>
+        `,
+        leftHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">فهرس الفصول</span>
+            <span class="text-xs text-goldDark">❖</span>
+          </div>
+          <div class="my-auto py-6 space-y-3.5">
+            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy mb-5 text-center">محتوى الحكاية</h3>
+            <button type="button" data-goto="1" class="toc-item w-full text-right px-4 py-3 rounded-xl border border-goldDark/20 bg-white/45 hover:bg-gold/15 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="text-[11px] font-semibold text-goldDark block">الفصل الأول</span>
+                <span class="font-serif text-lg sm:text-xl font-bold text-ink">قاعدة بيانات… بس من ذهب</span>
+              </div>
+              <span class="text-xs font-serif text-goldDark">ص ٣</span>
+            </button>
+            <button type="button" data-goto="2" class="toc-item w-full text-right px-4 py-3 rounded-xl border border-goldDark/20 bg-white/45 hover:bg-gold/15 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="text-[11px] font-semibold text-goldDark block">الفصل الثاني</span>
+                <span class="font-serif text-lg sm:text-xl font-bold text-ink">نُظم اللطف والأناقة</span>
+              </div>
+              <span class="text-xs font-serif text-goldDark">ص ٥</span>
+            </button>
+            <button type="button" data-goto="3" class="toc-item w-full text-right px-4 py-3 rounded-xl border border-goldDark/20 bg-white/45 hover:bg-gold/15 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="text-[11px] font-semibold text-goldDark block">الفصل الثالث</span>
+                <span class="font-serif text-lg sm:text-xl font-bold text-ink">استعلامٌ واحدٌ لا يتكرر</span>
+              </div>
+              <span class="text-xs font-serif text-goldDark">ص ٧</span>
+            </button>
+            <button type="button" data-goto="4" class="toc-item w-full text-right px-4 py-3 rounded-xl border border-goldDark/20 bg-white/45 hover:bg-gold/15 transition flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="text-[11px] font-semibold text-goldDark block">الخاتمة</span>
+                <span class="font-serif text-lg sm:text-xl font-bold text-ink">الختم والتوقيع الخاص</span>
+              </div>
+              <span class="text-xs font-serif text-goldDark">ص ٩</span>
+            </button>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٢ —</div>
+        `
+      },
+      {
+        label: 'الفصل الأول — قاعدة بيانات من ذهب',
+        rightHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">لوحة الفصل الأول</span>
+            <span class="text-xs text-goldDark">✦</span>
+          </div>
+          <div class="my-auto py-6 flex flex-col items-center">
+            <div class="art-plate w-full rounded-xl p-8 flex flex-col items-center justify-center text-center min-h-[270px] space-y-4">
+              <div class="text-goldLight text-xs tracking-[0.28em]">PRIMARY KEY</div>
+              <div class="font-callig text-5xl sm:text-6xl gold-foil">آمنة</div>
+              <div class="w-16 h-px bg-gold/50"></div>
+              <div class="text-sm font-serif text-parchment/85" dir="ltr">SELECT * FROM hearts<br/>WHERE beauty = 'UNMATCHED';</div>
+            </div>
+            <p class="font-serif italic text-sm text-inkSoft mt-4 text-center">«المفتاح الأساسي لكل شي حلو بهالدفتر.»</p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٣ —</div>
+        `,
+        leftHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">الفصل الأول</span>
+            <span class="text-xs text-goldDark">❖</span>
+          </div>
+          <div class="my-auto py-5 space-y-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">قاعدة بيانات… بس من ذهب</h2>
+            <div class="w-12 h-0.5 bg-goldDark/45"></div>
+            <p class="font-serif text-lg sm:text-[1.2rem] leading-[2] text-ink/92">
+              <span class="ornate-drop">ل</span>
+              و كان لكل قاعة في تخصص الـ MIS سجلّاً يحفظ الأجمل والأذكى والألطف، لكان اسمكِ يا آمنة في الصف الأول دون منازع. ليس لأنكِ متميزة فقط، بل لأن حضوركِ يحمل ترتيباً هادئاً يريح كل من حولك.
+            </p>
+            <p class="font-serif text-lg sm:text-[1.2rem] leading-[2] text-ink/92">
+              أثبتِّ أن العقل اللامع والقلب الرقيق يمكن أن يجتمعا في شخصٍ واحد… فيحكي الناس عنكِ بالخير والابتسامة دائماً.
+            </p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٤ —</div>
+        `
+      },
+      {
+        label: 'الفصل الثاني — نُظم اللطف والأناقة',
+        rightHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">الفصل الثاني</span>
+            <span class="text-xs text-goldDark">❖</span>
+          </div>
+          <div class="my-auto py-5 space-y-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">نُظم اللطف والأناقة</h2>
+            <div class="w-12 h-0.5 bg-goldDark/45"></div>
+            <p class="font-serif text-lg sm:text-[1.2rem] leading-[2] text-ink/92">
+              <span class="ornate-drop">ت</span>
+              عرفين كيف تُعيدين ترتيب الفوضى بلحظة هدوء، وكيف تمنحين التفاصيل الصغيرة قيمةً كبيرة. في ضحكتكِ عفويةٌ تشبه الصباح، وفي أسلوبكِ رقيٌّ لا يحتاج تكلّفاً ولا ضجيجاً.
+            </p>
+            <blockquote class="my-4 pr-4 border-r-2 border-goldDark/60 font-serif italic text-lg text-burgundy leading-relaxed">
+              «أنتِ النظام الأجمل الذي لا يحتاج إلى تحديث… لأنكِ مكتملةٌ بلطفكِ من الأساس.»
+            </blockquote>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٥ —</div>
+        `,
+        leftHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">لوحة الفصل الثاني</span>
+            <span class="text-xs text-goldDark">✦</span>
+          </div>
+          <div class="my-auto py-6 flex flex-col items-center">
+            <div class="art-plate w-full rounded-xl p-8 flex flex-col items-center justify-center text-center min-h-[270px] space-y-4">
+              <div class="text-4xl text-goldLight">♛</div>
+              <div class="font-serif text-2xl sm:text-3xl gold-foil font-bold">نسبة التميّز</div>
+              <div class="font-callig text-6xl text-parchment">100%</div>
+              <div class="text-xs text-goldLight/80 tracking-widest">MIS • GRACE & KINDNESS</div>
+            </div>
+            <p class="font-serif italic text-sm text-inkSoft mt-4 text-center">«حين تجتمع الهيبة بالبساطة.»</p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٦ —</div>
+        `
+      },
+      {
+        label: 'الفصل الثالث — استعلامٌ واحدٌ لا يتكرر',
+        rightHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">لوحة الفصل الثالث</span>
+            <span class="text-xs text-goldDark">✦</span>
+          </div>
+          <div class="my-auto py-6 flex flex-col items-center">
+            <div class="art-plate w-full rounded-xl p-8 flex flex-col items-center justify-center text-center min-h-[270px] space-y-4">
+              <div class="text-4xl text-goldLight">✦</div>
+              <div class="font-serif text-xl sm:text-2xl text-parchment/95 leading-relaxed">
+                لا يوجد سجلٌّ مكرر…<br />
+                <span class="gold-foil font-bold">آمنة نسخةٌ واحدةٌ فقط</span>
+              </div>
+              <div class="w-16 h-px bg-gold/45"></div>
+              <div class="text-xs text-goldLight/80 font-sans">UNIQUE CONSTRAINT: ALWAYS</div>
+            </div>
+            <p class="font-serif italic text-sm text-inkSoft mt-4 text-center">«كل التفاصيل الجميلة تؤدي إليكِ.»</p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٧ —</div>
+        `,
+        leftHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">الفصل الثالث</span>
+            <span class="text-xs text-goldDark">❖</span>
+          </div>
+          <div class="my-auto py-5 space-y-4">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-burgundy">استعلامٌ واحدٌ لا يتكرر</h2>
+            <div class="w-12 h-0.5 bg-goldDark/45"></div>
+            <p class="font-serif text-lg sm:text-[1.2rem] leading-[2] text-ink/92">
+              <span class="ornate-drop">م</span>
+              هما تعددت الأيام والأشخاص، تبقى بعض الأسماء محفورةً بخطٍّ واضحٍ في الذاكرة. اسمكِ يا آمنة هو النتيجة الأجمل في كل مرة يبحث فيها المرء عن الطيبة والهدوء والضحكة الصادقة.
+            </p>
+            <p class="font-serif text-lg sm:text-[1.2rem] leading-[2] text-ink/92">
+              أتمنى لكِ مستقبلاً يشبه طموحكِ وجمال روحكِ، وأياماً جامعية ومهنية مليئة بالنجاح والفخر والفرح الذي لا ينتهي.
+            </p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٨ —</div>
+        `
+      },
+      {
+        label: 'الخاتمة والتوقيع',
+        rightHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">الخاتمة</span>
+            <span class="text-xs text-goldDark">✦</span>
+          </div>
+          <div class="my-auto py-6 text-center space-y-5">
+            <h2 class="font-serif text-3xl font-bold text-burgundy">وليست هذه النهاية…</h2>
+            <div class="w-16 h-px bg-goldDark/40 mx-auto"></div>
+            <p class="font-serif text-lg sm:text-[1.25rem] leading-[2] text-ink/92 max-w-sm mx-auto">
+              بعض الكتب تُغلق صفحاتها هنا، أما حكاية آمنة فكل فصلٍ جديدٍ في حياتها يكتب نجاحاً وإشراقاً أجمل من الذي قبله.
+            </p>
+            <button id="goldSealActionBtn" type="button"
+              class="gold-wax-seal mx-auto w-24 h-24 rounded-full flex flex-col items-center justify-center text-burgundy transition hover:scale-105 active:scale-95 cursor-pointer">
+              <span class="font-callig text-3xl leading-none pt-1">آ</span>
+              <span class="text-[10px] font-bold tracking-wider mt-0.5">ختم الذهب</span>
+            </button>
+            <p class="text-xs text-inkSoft">اضغطي على ختم الشمع الذهبي لتحتفلي بنهاية الحكاية</p>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ٩ —</div>
+        `,
+        leftHtml: `
+          <div class="flex items-center justify-between border-b border-goldDark/25 pb-3">
+            <span class="text-xs font-serif text-goldDark tracking-widest">بيان الطبعة</span>
+            <span class="text-xs text-goldDark">❖</span>
+          </div>
+          <div class="my-auto py-8 flex flex-col items-center justify-center text-center space-y-5">
+            <div class="border border-goldDark/35 rounded-2xl p-6 sm:p-8 bg-white/40 max-w-xs w-full space-y-3">
+              <span class="text-[11px] tracking-[0.22em] text-goldDark font-semibold block">طبعة فاخرة خاصة</span>
+              <div class="font-callig text-4xl text-burgundy">حكاية آمنة</div>
+              <div class="w-12 h-px bg-goldDark/40 mx-auto"></div>
+              <p class="font-serif text-sm text-inkSoft leading-relaxed">
+                أُهديت هذه النسخة إلى أحلى بنت بتخصص <strong class="text-burgundy">MIS</strong>.
+              </p>
+              <div class="pt-3 border-t border-goldDark/25">
+                <span class="text-xs text-inkSoft block">إعداد وتأليف</span>
+                <span class="font-callig text-2xl text-burgundy">قيس الجازي</span>
+              </div>
+            </div>
+            <button id="closeBookBtn" type="button"
+              class="px-6 py-2.5 rounded-full border border-burgundy/35 bg-burgundy text-goldLight hover:bg-wine text-sm font-medium transition cursor-pointer">
+              أغلقي الكتاب وعودي للغلاف
+            </button>
+          </div>
+          <div class="text-center text-xs font-serif text-goldDark pt-3 border-t border-goldDark/20">— ١٠ —</div>
+        `
+      }
+    ];
+
+    // Safe Storage
+    function safeGet(k, fb) {
+      try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; }
+      catch { return fb; }
+    }
+    function safeSet(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    }
+
+    // Toast & Gold Confetti
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!t || !txt) return;
+      txt.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-3');
+      t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-3');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function goldBurst(scale = 1) {
+      if (typeof confetti !== 'function') return;
+      confetti({
+        particleCount: Math.round(50 * scale),
+        spread: 80,
+        origin: { y: 0.6 },
+        colors: ['#D4AF6A', '#F3DEAF', '#EAD19A', '#8E2F44', '#FFFFFF'],
+        gravity: 0.72,
+        ticks: 210
+      });
+    }
+
+    // Ambient Gold Dust
+    (function initGoldDust() {
+      const canvas = document.getElementById('goldDustCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, specks = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      function setup() {
+        resize();
+        const count = w < 640 ? 22 : 40;
+        specks = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.6 + Math.random() * 1.6,
+          vy: -0.15 - Math.random() * 0.28,
+          vx: (Math.random() - 0.5) * 0.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.02
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of specks) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += s.speed;
+          if (s.y < -10) { s.y = h + 10; s.x = Math.random() * w; }
+          const alpha = 0.18 + Math.max(0, Math.sin(s.phase)) * 0.42;
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(234, 209, 154, ${alpha.toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener('resize', resize);
+      setup();
+      draw();
+    })();
+
+    // Realistic Page-Turn Sound + Harp Melody (Web Audio API)
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let musicInterval = null;
+    let isPlaying = false;
+    let noteIdx = 0;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playPageTurnSound(direction = 1) {
+      if (!sfxEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const duration = 0.42;
+        const bufferSize = Math.floor(ctx.sampleRate * duration);
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          const t = i / bufferSize;
+          const env =
+            Math.sin(Math.min(1, t * 2.2) * Math.PI) * 0.55 +
+            Math.exp(-Math.pow((t - 0.48) / 0.19, 2)) * 0.95 +
+            Math.exp(-Math.pow((t - 0.86) / 0.06, 2)) * 0.35;
+          data[i] = (b0 + b1 + b2 + white * 0.16) * env * 0.65;
+        }
+
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.Q.setValueAtTime(1.15, now);
+        filter.frequency.setValueAtTime(direction >= 0 ? 780 : 1250, now);
+        filter.frequency.exponentialRampToValueAtTime(direction >= 0 ? 2400 : 2100, now + 0.18);
+        filter.frequency.exponentialRampToValueAtTime(direction >= 0 ? 920 : 680, now + duration);
+
+        const crisp = ctx.createBiquadFilter();
+        crisp.type = 'highshelf';
+        crisp.frequency.setValueAtTime(3200, now);
+        crisp.gain.setValueAtTime(3.5, now);
+
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.55, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(filter);
+        filter.connect(crisp);
+        crisp.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+
+        const thudOsc = ctx.createOscillator();
+        const thudGain = ctx.createGain();
+        thudOsc.type = 'sine';
+        thudOsc.frequency.setValueAtTime(115, now + 0.33);
+        thudOsc.frequency.exponentialRampToValueAtTime(58, now + 0.42);
+        thudGain.gain.setValueAtTime(0.0001, now + 0.32);
+        thudGain.gain.linearRampToValueAtTime(0.075, now + 0.34);
+        thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.43);
+        thudOsc.connect(thudGain);
+        thudGain.connect(ctx.destination);
+        thudOsc.start(now + 0.32);
+        thudOsc.stop(now + 0.44);
+      } catch {}
+    }
+
+    document.getElementById('sfxBtn').addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById('sfxIcon').textContent = sfxEnabled ? '🔊' : '🔇';
+      document.getElementById('sfxLabel').textContent = sfxEnabled ? 'صوت الورق' : 'مكتوم';
+      if (sfxEnabled) { playPageTurnSound(1); showToast('تفعّل صوت تقليب الصفحات ✦'); }
+      else showToast('تم كتم صوت الورق');
+    });
+
+    const melody = [293.66, 369.99, 440, 587.33, 554.37, 440, 369.99, 329.63, 293.66, 349.23, 440, 523.25, 493.88, 440, 369.99, 0];
+    function playNote(freq) {
+      const ctx = getAudioCtx();
+      if (!ctx || !freq) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 1.6);
+    }
+
+    document.getElementById('musicBtn').addEventListener('click', () => {
+      const label = document.getElementById('musicLabel');
+      const icon = document.getElementById('musicIcon');
+      if (!isPlaying) {
+        isPlaying = true;
+        label.textContent = 'إيقاف اللحن';
+        icon.textContent = '♫';
+        playNote(melody[noteIdx % melody.length]);
+        noteIdx++;
+        musicInterval = setInterval(() => {
+          playNote(melody[noteIdx % melody.length]);
+          noteIdx++;
+        }, 760);
+        showToast('بدأ لحن الرواية الهادئ ✦');
+      } else {
+        isPlaying = false;
+        clearInterval(musicInterval);
+        musicInterval = null;
+        label.textContent = 'لحن الرواية';
+        icon.textContent = '♪';
+      }
+    });
+
+    // Book Controls
+    const coverView = document.getElementById('coverView');
+    const openBookView = document.getElementById('openBookView');
+    const tocQuickBtn = document.getElementById('tocQuickBtn');
+    const spreadContainer = document.getElementById('spreadContainer');
+    const rightPage = document.getElementById('rightPage');
+    const leftPage = document.getElementById('leftPage');
+    const prevSpreadBtn = document.getElementById('prevSpreadBtn');
+    const nextSpreadBtn = document.getElementById('nextSpreadBtn');
+    const spreadDots = document.getElementById('spreadDots');
+    const spreadLabel = document.getElementById('spreadLabel');
+
+    let isBookOpen = false;
+    let lastTurnDir = 1;
+    let currentSpread = safeGet('amina_mis_spread', 0);
+    if (typeof currentSpread !== 'number' || currentSpread < 0 || currentSpread >= spreads.length) currentSpread = 0;
+
+    function renderDots() {
+      spreadDots.innerHTML = '';
+      spreads.forEach((sp, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', sp.label);
+        dot.className = `h-2 rounded-full transition-all cursor-pointer ${i === currentSpread ? 'w-7 bg-gold' : 'w-2 bg-gold/35 hover:bg-gold/65'}`;
+        dot.addEventListener('click', () => goToSpread(i));
+        spreadDots.appendChild(dot);
+      });
+    }
+
+    function renderSpread() {
+      const sp = spreads[currentSpread];
+      rightPage.innerHTML = sp.rightHtml;
+      leftPage.innerHTML = sp.leftHtml;
+
+      const corners = `
+        <svg class="page-corner corner-tr" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 2H10M26 2v16M21 7H14M21 7v7"/></svg>
+        <svg class="page-corner corner-bl" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M26 2H10M26 2v16M21 7H14M21 7v7"/></svg>
+      `;
+      rightPage.insertAdjacentHTML('afterbegin', corners);
+      leftPage.insertAdjacentHTML('afterbegin', corners);
+
+      spreadLabel.textContent = sp.label;
+      prevSpreadBtn.disabled = currentSpread === 0;
+      nextSpreadBtn.disabled = currentSpread === spreads.length - 1;
+
+      spreadContainer.classList.remove('spread-turn-next', 'spread-turn-prev');
+      void spreadContainer.offsetWidth;
+      spreadContainer.classList.add(lastTurnDir >= 0 ? 'spread-turn-next' : 'spread-turn-prev');
+
+      spreadContainer.querySelectorAll('.toc-item').forEach((btn) => {
+        btn.addEventListener('click', () => goToSpread(parseInt(btn.dataset.goto, 10)));
+      });
+
+      const sealBtn = document.getElementById('goldSealActionBtn');
+      if (sealBtn) {
+        sealBtn.addEventListener('click', () => {
+          goldBurst(1.3);
+          showToast('خُتمت حكاية آمنة بالذهب والمحبة ✦');
+        });
+      }
+
+      const closeBtn = document.getElementById('closeBookBtn');
+      if (closeBtn) closeBtn.addEventListener('click', closeBook);
+
+      renderDots();
+      safeSet('amina_mis_spread', currentSpread);
+    }
+
+    function goToSpread(idx) {
+      if (idx < 0 || idx >= spreads.length || idx === currentSpread) return;
+      lastTurnDir = idx > currentSpread ? 1 : -1;
+      currentSpread = idx;
+      playPageTurnSound(lastTurnDir);
+      renderSpread();
+    }
+
+    function openBook() {
+      isBookOpen = true;
+      lastTurnDir = 1;
+      currentSpread = 0;
+      coverView.classList.add('hidden');
+      openBookView.classList.remove('hidden');
+      openBookView.classList.add('flex');
+      tocQuickBtn.classList.remove('hidden');
+      renderSpread();
+      playPageTurnSound(1);
+      setTimeout(() => playPageTurnSound(-1), 160);
+      goldBurst(0.85);
+    }
+
+    function closeBook() {
+      playPageTurnSound(-1);
+      isBookOpen = false;
+      openBookView.classList.add('hidden');
+      openBookView.classList.remove('flex');
+      tocQuickBtn.classList.add('hidden');
+      coverView.classList.remove('hidden');
+    }
+
+    document.getElementById('openBookBtn').addEventListener('click', openBook);
+    document.getElementById('topCoverBtn').addEventListener('click', () => { if (isBookOpen) closeBook(); });
+    tocQuickBtn.addEventListener('click', () => goToSpread(0));
+    prevSpreadBtn.addEventListener('click', () => goToSpread(currentSpread - 1));
+    nextSpreadBtn.addEventListener('click', () => goToSpread(currentSpread + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (!isBookOpen) return;
+      if (e.key === 'ArrowLeft') goToSpread(currentSpread + 1);
+      else if (e.key === 'ArrowRight') goToSpread(currentSpread - 1);
+      else if (e.key === 'Escape') closeBook();
+    });
+  </script>
+</body>
+</html>
